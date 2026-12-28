@@ -299,6 +299,17 @@
 
         @media (min-width: 900px) {
             .bottom-nav { display: none; }
+            .mobile-inventory-switcher { display: none !important; }
+        }
+
+        .mobile-inventory-switcher {
+            display: flex;
+            gap: 6px;
+            background: var(--bg);
+            padding: 5px;
+            border-radius: var(--radius-sm);
+            box-shadow: var(--neu-inset);
+            margin-bottom: 12px;
         }
 
         .bottom-nav-btn {
@@ -1364,6 +1375,10 @@
 
         <!-- TAB: CARDS MASTER MANAGEMENT -->
         <div id="cards-master-tab" class="tab-content">
+            <div class="mobile-inventory-switcher">
+                <button type="button" class="method-btn" onclick="switchTab('equipment-tab')">🎥 Equipment Manager</button>
+                <button type="button" class="method-btn active" onclick="switchTab('cards-master-tab')">💾 Memory Card Manager</button>
+            </div>
             <div class="content-card">
                 <h3 style="font-size: 0.85rem;">⚙️ Memory Cards Master Inventory</h3>
                 <p style="color: var(--text-muted); font-size: 0.68rem; margin-bottom: 8px;">Register memory cards with auto-generated barcodes, track stock, and print labels.</p>
@@ -1444,6 +1459,10 @@
 
         <!-- TAB: ADD UPCOMING EQUIPMENT MASTER -->
         <div id="equipment-tab" class="tab-content">
+            <div class="mobile-inventory-switcher">
+                <button type="button" class="method-btn active" onclick="switchTab('equipment-tab')">🎥 Equipment Manager</button>
+                <button type="button" class="method-btn" onclick="switchTab('cards-master-tab')">💾 Memory Card Manager</button>
+            </div>
             <div class="content-card">
                 <h3 style="font-size: 0.85rem;">Add New Upcoming Equipment</h3>
                 <p style="color: var(--text-muted); font-size: 0.68rem; margin-bottom: 8px;">Register upcoming equipment inventory with name and default stock.</p>
@@ -4826,7 +4845,9 @@
         }
         if(tabId === 'cards-master-tab') {
             const dt = document.getElementById('tabCardsMasterBtn');
+            const md = document.getElementById('mobTabEquipmentBtn');
             if(dt) dt.classList.add('active');
+            if(md) md.classList.add('active');
             renderMasterMemoryCardsTable();
         }
         if(tabId === 'equipment-tab') {
