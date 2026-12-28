@@ -1359,10 +1359,10 @@
             <div class="content-card" style="background: var(--bg); box-shadow: var(--neu-inset);">
                 <strong style="font-size: 0.75rem;">💻 Technical Specs & Storage Metrics</strong>
                 <div style="margin-top: 4px; color: var(--text-dark); font-size: 0.65rem; line-height: 1.35;">
-                    • <strong>Version:</strong> v3.3 (Production Public-Host Edition)<br>
-                    • <strong>Developer:</strong> Satish<br>
-                    • <strong>Engine:</strong> Client-side SPA with Firebase backend connection.<br>
-                    • <strong>Storage Status:</strong> Synchronized with Firebase Project: database-for-gear-control.
+- <strong>Version:</strong> v3.3 (Production Public-Host Edition)<br>
+- <strong>Developer:</strong> Satish<br>
+- <strong>Engine:</strong> Client-side SPA with Firebase backend connection.<br>
+- <strong>Storage Status:</strong> Synchronized with Firebase Project: database-for-gear-control.
                 </div>
             </div>
 
@@ -1506,10 +1506,6 @@
                 <span style="font-size: 0.65rem; color: #94a3b8;">Client: <strong id="cardCheckinClientName" style="color: white;">-</strong></span>
             </div>
             <button class="btn btn-danger btn-sm" onclick="closeCardCheckinModal()">✕ Close</button>
-        </div>
-
-        <div style="margin: 8px 0;">
-            <input type="text" id="cardCheckinListener" autocomplete="off" placeholder="Scan card barcode to return..." style="width: 100%; padding: 8px; border-radius: var(--radius-sm); border: 2px solid var(--success); background: #1e293b; color: #34d399; font-size: 0.85rem; font-weight: bold;" onkeypress="handleCardCheckinScanner(event)" autofocus>
         </div>
 
         <h4 style="margin: 4px 0 2px 0; color: #94a3b8; font-size: 0.68rem;">Cards Remaining Out:</h4>
@@ -1761,10 +1757,6 @@
             <button class="btn btn-danger btn-sm" onclick="closeDashboardCheckinModal()">✕ Close</button>
         </div>
 
-        <div style="margin: 8px 0;">
-            <input type="text" id="dashboardCheckinListener" autocomplete="off" placeholder="Scan item barcode to return..." style="width: 100%; padding: 8px; border-radius: var(--radius-sm); border: 2px solid var(--success); background: #1e293b; color: #34d399; font-size: 0.85rem; font-weight: bold;" onkeypress="handleDashboardCheckinScanner(event)" autofocus>
-        </div>
-
         <h4 style="margin: 4px 0 2px 0; color: #94a3b8; font-size: 0.68rem;">Checked-Out Items Remaining:</h4>
         <div class="table-responsive" style="max-height: 130px; margin-bottom: 6px;">
             <table>
@@ -1803,125 +1795,131 @@
         appId: "1:227048228923:web:a6fde1429763ccdbb1b41e"
     };
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
+    try {
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
 
-    window.isCloudLoaded = false; 
+        window.isCloudLoaded = false; 
 
-    window.syncToCloud = async () => {
-        if (!window.isCloudLoaded) {
-            console.log("Sync blocked: Protecting existing cloud database.");
-            return;
-        }
-        try {
-            await setDoc(doc(db, "gear_control", "state"), {
-                masterEquipment,
-                gearLogs,
-                userProfiles,
-                memoryCards,
-                cardLogs,
-                recycleBin: window.recycleBin || [],
-                passwordVersion: SafeStorage.getItem('appPasswordVersion') || '1',
-                adminSettings: {
-                    allowManualCheckout: SafeStorage.getItem('appAllowManualCheckout'),
-                    adminDisplayName: SafeStorage.getItem('appAdminDisplayName') || 'Administrator',
-                    adminPassword: SafeStorage.getItem('appAdminPassword') || 'admin123',
-                    adminRecoveryKey: SafeStorage.getItem('appAdminRecoveryKey')
-                }
-            });
-        } catch (error) {
-            console.error("Firestore sync error:", error);
-        }
-    };
-
-    onSnapshot(doc(db, "gear_control", "state"), (docSnap) => {
-        window.isCloudDownloading = true;
-
-        if (docSnap.exists()) {
-            const data = docSnap.data();
-
-            const remotePassVersion = data.passwordVersion || '1';
-            const localPassVersion = SafeStorage.getItem('appPasswordVersion') || '1';
-            if (remotePassVersion !== localPassVersion) {
-                SafeStorage.setItem('appPasswordVersion', remotePassVersion);
-                SafeStorage.removeItem('appUserRole');
-                SafeStorage.removeItem('appUserName');
-                SafeStorage.removeItem('appUserMobile');
-                window.location.reload();
+        window.syncToCloud = async () => {
+            if (!window.isCloudLoaded) {
+                console.log("Sync blocked: Protecting existing cloud database.");
                 return;
             }
+            try {
+                await setDoc(doc(db, "gear_control", "state"), {
+                    masterEquipment,
+                    gearLogs,
+                    userProfiles,
+                    memoryCards,
+                    cardLogs,
+                    recycleBin: window.recycleBin || [],
+                    passwordVersion: SafeStorage.getItem('appPasswordVersion') || '1',
+                    adminSettings: {
+                        allowManualCheckout: SafeStorage.getItem('appAllowManualCheckout'),
+                        adminDisplayName: SafeStorage.getItem('appAdminDisplayName') || 'Administrator',
+                        adminPassword: SafeStorage.getItem('appAdminPassword') || 'admin123',
+                        adminRecoveryKey: SafeStorage.getItem('appAdminRecoveryKey')
+                    }
+                });
+            } catch (error) {
+                console.error("Firestore sync error:", error);
+            }
+        };
 
-            if (data.masterEquipment) {
-                masterEquipment = data.masterEquipment;
-                localStorage.setItem('gearMasterEquipmentObj', JSON.stringify(masterEquipment));
-            }
-            if (data.gearLogs) {
-                gearLogs = data.gearLogs;
-                localStorage.setItem('gearDashboardLogs', JSON.stringify(gearLogs));
-            }
-            if (data.userProfiles) {
-                userProfiles = data.userProfiles;
-                localStorage.setItem('gearUserProfiles', JSON.stringify(userProfiles));
-            }
-            if (data.memoryCards) {
-                memoryCards = data.memoryCards;
-                localStorage.setItem('gearMemoryCardsObj', JSON.stringify(memoryCards));
-            }
-            if (data.cardLogs) {
-                cardLogs = data.cardLogs;
-                localStorage.setItem('gearCardLogsObj', JSON.stringify(cardLogs));
-            }
-            if (data.recycleBin) {
-                window.recycleBin = data.recycleBin;
-                localStorage.setItem('gearRecycleBinObj', JSON.stringify(window.recycleBin));
-            }
-            if (data.adminSettings) {
-                const settings = data.adminSettings;
-                allowManualCheckout = settings.allowManualCheckout === 'true';
-                localStorage.setItem('appAllowManualCheckout', settings.allowManualCheckout);
-                
-                const toggleSwitch = document.getElementById('adminManualCheckoutSwitch');
-                if (toggleSwitch) toggleSwitch.checked = allowManualCheckout;
-                
-                const statusText = document.getElementById('manualCheckoutToggleStatus');
-                if (statusText) {
-                    statusText.innerText = allowManualCheckout ? 
-                        'ON (Manual checkboxes allowed for check-out)' : 
-                        'OFF (Scanner required for all check-outs)';
+        onSnapshot(doc(db, "gear_control", "state"), (docSnap) => {
+            window.isCloudDownloading = true;
+
+            if (docSnap.exists()) {
+                const data = docSnap.data();
+
+                const remotePassVersion = data.passwordVersion || '1';
+                const localPassVersion = SafeStorage.getItem('appPasswordVersion') || '1';
+                if (remotePassVersion !== localPassVersion) {
+                    SafeStorage.setItem('appPasswordVersion', remotePassVersion);
+                    SafeStorage.removeItem('appUserRole');
+                    SafeStorage.removeItem('appUserName');
+                    SafeStorage.removeItem('appUserMobile');
+                    window.location.reload();
+                    return;
                 }
 
-                localStorage.setItem('appAdminPassword', settings.adminPassword);
-                localStorage.setItem('appAdminDisplayName', settings.adminDisplayName);
-                localStorage.setItem('appAdminRecoveryKey', settings.adminRecoveryKey);
+                if (data.masterEquipment) {
+                    masterEquipment = data.masterEquipment;
+                    localStorage.setItem('gearMasterEquipmentObj', JSON.stringify(masterEquipment));
+                }
+                if (data.gearLogs) {
+                    gearLogs = data.gearLogs;
+                    localStorage.setItem('gearDashboardLogs', JSON.stringify(gearLogs));
+                }
+                if (data.userProfiles) {
+                    userProfiles = data.userProfiles;
+                    localStorage.setItem('gearUserProfiles', JSON.stringify(userProfiles));
+                }
+                if (data.memoryCards) {
+                    memoryCards = data.memoryCards;
+                    localStorage.setItem('gearMemoryCardsObj', JSON.stringify(memoryCards));
+                }
+                if (data.cardLogs) {
+                    cardLogs = data.cardLogs;
+                    localStorage.setItem('gearCardLogsObj', JSON.stringify(cardLogs));
+                }
+                if (data.recycleBin) {
+                    window.recycleBin = data.recycleBin;
+                    localStorage.setItem('gearRecycleBinObj', JSON.stringify(window.recycleBin));
+                }
+                if (data.adminSettings) {
+                    const settings = data.adminSettings;
+                    allowManualCheckout = settings.allowManualCheckout === 'true';
+                    localStorage.setItem('appAllowManualCheckout', settings.allowManualCheckout);
+                    
+                    const toggleSwitch = document.getElementById('adminManualCheckoutSwitch');
+                    if (toggleSwitch) toggleSwitch.checked = allowManualCheckout;
+                    
+                    const statusText = document.getElementById('manualCheckoutToggleStatus');
+                    if (statusText) {
+                        statusText.innerText = allowManualCheckout ? 
+                            'ON (Manual checkboxes allowed for check-out)' : 
+                            'OFF (Scanner required for all check-outs)';
+                    }
 
-                const activeName = currentRole === 'admin' ? settings.adminDisplayName : (currentUserNameSession || 'Staff Member');
-                const activeUserName = document.getElementById('activeUserName');
-                const mobileActiveUserName = document.getElementById('mobileActiveUserName');
-                if (activeUserName) activeUserName.innerText = activeName;
-                if (mobileActiveUserName) mobileActiveUserName.innerText = activeName;
+                    localStorage.setItem('appAdminPassword', settings.adminPassword);
+                    localStorage.setItem('appAdminDisplayName', settings.adminDisplayName);
+                    localStorage.setItem('appAdminRecoveryKey', settings.adminRecoveryKey);
 
-                const nameInput = document.getElementById('adminDisplayNameInput');
-                const keyDisplay = document.getElementById('adminRecoveryKeyDisplay');
-                if (nameInput) nameInput.value = settings.adminDisplayName;
-                if (keyDisplay) keyDisplay.value = settings.adminRecoveryKey;
+                    const activeName = currentRole === 'admin' ? settings.adminDisplayName : (currentUserNameSession || 'Staff Member');
+                    const activeUserName = document.getElementById('activeUserName');
+                    const mobileActiveUserName = document.getElementById('mobileActiveUserName');
+                    if (activeUserName) activeUserName.innerText = activeName;
+                    if (mobileActiveUserName) mobileActiveUserName.innerText = activeName;
+
+                    const nameInput = document.getElementById('adminDisplayNameInput');
+                    const keyDisplay = document.getElementById('adminRecoveryKeyDisplay');
+                    if (nameInput) nameInput.value = settings.adminDisplayName;
+                    if (keyDisplay) keyDisplay.value = settings.adminRecoveryKey;
+                }
+
+                window.isCloudLoaded = true;
+                window.isCloudDownloading = false;
+
+                renderDashboard();
+                renderMasterEquipmentTable();
+                renderMasterMemoryCardsTable();
+                renderCardCheckoutTable();
+                if (typeof renderUserPermissionsTable === "function") renderUserPermissionsTable();
+                if (typeof renderLoginUserList === "function") renderLoginUserList();
+                if (typeof renderRecycleBin === "function") renderRecycleBin();
+            } else {
+                window.isCloudLoaded = true;
+                window.isCloudDownloading = false;
+                window.syncToCloud(); 
             }
-
-            window.isCloudLoaded = true;
-            window.isCloudDownloading = false;
-
-            renderDashboard();
-            renderMasterEquipmentTable();
-            renderMasterMemoryCardsTable();
-            renderCardCheckoutTable();
-            if (typeof renderUserPermissionsTable === "function") renderUserPermissionsTable();
-            if (typeof renderLoginUserList === "function") renderLoginUserList();
-            if (typeof renderRecycleBin === "function") renderRecycleBin();
-        } else {
-            window.isCloudLoaded = true;
-            window.isCloudDownloading = false;
-            window.syncToCloud(); 
-        }
-    });
+        }, (err) => {
+            console.warn("Firestore listener unavailable in preview mode:", err);
+        });
+    } catch (e) {
+        console.warn("Firebase initialization skipped in preview sandbox:", e);
+    }
 </script>
 
 <script>
@@ -2509,10 +2507,6 @@
         document.getElementById('cardCheckinClientName').innerText = log.clientName;
         renderCardCheckinItemsTable();
         document.getElementById('cardCheckinModalOverlay').style.display = 'flex';
-        
-        const input = document.getElementById('cardCheckinListener');
-        input.focus();
-        input.select();
     }
 
     function closeCardCheckinModal() {
@@ -2529,10 +2523,10 @@
         document.getElementById('cardReturnHeaderAction').style.display = isAdmin ? '' : 'none';
 
         const returnBar = document.getElementById('cardForceReturnBarContainer');
-        if (isAdmin) {
-            returnBar.innerHTML = `<button class="btn btn-success btn-sm" style="width: 100%;" onclick="completeCardReturnProcess()">✅ Return All Cards</button>`;
-        } else {
+        if (!isAdmin) {
             returnBar.innerHTML = `<span style="font-size: 0.7rem; color: #94a3b8; text-align: center; display: block; width: 100%;">💡 Scan card barcode to check in items automatically.</span>`;
+        } else {
+            returnBar.innerHTML = '';
         }
 
         tbody.innerHTML = log.cards.map((c, idx) => {
@@ -3599,10 +3593,6 @@
         
         renderDashboardCheckinItemsTable();
         document.getElementById('dashboardCheckinModalOverlay').style.display = 'flex';
-        
-        const input = document.getElementById('dashboardCheckinListener');
-        input.focus();
-        input.select();
     }
 
     function openScanReturnFromDetail() {
@@ -3628,7 +3618,7 @@
         
         const forceReturnContainer = document.getElementById('forceReturnBarContainer');
         if (isAdmin) {
-            forceReturnContainer.innerHTML = `<button class="btn btn-success btn-sm" style="width: 100%; font-size: 0.75rem;" onclick="completeDashboardCheckinProcess()">✅ Return All Items to Inventory</button>`;
+            forceReturnContainer.innerHTML = '';
         } else {
             forceReturnContainer.innerHTML = `<span style="font-size: 0.7rem; color: #94a3b8; text-align: center; display: block; width: 100%;">💡 Scan item barcode to check in items automatically.</span>`;
         }
