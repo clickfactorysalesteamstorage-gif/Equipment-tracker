@@ -833,6 +833,166 @@
             .dialog-card { max-width: 100%; border: none; box-shadow: none; padding: 0; }
             .overlay { position: static; background: none; padding: 0; }
         }
+
+        /* Modern Login Overlay Styles */
+        #loginOverlay {
+            background: radial-gradient(circle at top left, rgba(139, 92, 246, 0.14), transparent 45%),
+                        radial-gradient(circle at bottom right, rgba(76, 175, 80, 0.10), transparent 45%),
+                        rgba(15, 23, 42, 0.55) !important;
+            backdrop-filter: blur(8px) !important;
+            -webkit-backdrop-filter: blur(8px) !important;
+        }
+
+        #loginOverlay .login-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 28px 24px;
+            width: 100%;
+            max-width: 480px;
+            box-shadow: 0 20px 45px -12px rgba(15, 23, 42, 0.22);
+            margin: auto;
+            max-height: 92vh;
+            overflow-y: auto;
+        }
+
+        #loginOverlay .login-heading {
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #475569;
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        #loginOverlay .login-role-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 16px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        #loginOverlay .login-role-card:hover {
+            border-color: #cbd5e1;
+            background: #f8fafc;
+        }
+
+        #loginOverlay .login-role-card.active-selection {
+            border-color: #48bb62;
+            background: #f0fdf4;
+            box-shadow: 0 0 0 3px rgba(72, 187, 98, 0.14);
+        }
+
+        #loginOverlay .login-role-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            font-weight: 600;
+            background: #f1f5f9;
+            color: #475569;
+            flex-shrink: 0;
+        }
+
+        #loginOverlay .login-role-title {
+            display: block;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #334155;
+            line-height: 1.25;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        #loginOverlay .login-host-badge {
+            display: inline-block;
+            margin-top: 5px;
+            padding: 2px 10px;
+            border-radius: 6px;
+            background: #3b66f5;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        #loginOverlay .login-green-btn {
+            background: #48bb62;
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 12px 24px;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.18s ease, transform 0.12s ease;
+            flex-shrink: 0;
+            min-width: 96px;
+            text-align: center;
+        }
+
+        #loginOverlay .login-green-btn:hover {
+            background: #3da855;
+        }
+
+        #loginOverlay .login-green-btn:active {
+            transform: scale(0.97);
+        }
+
+        #loginOverlay .login-pass-panel {
+            display: none;
+            margin-top: 12px;
+            padding: 14px 16px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            text-align: left;
+        }
+
+        #loginOverlay .login-pass-panel.active-panel {
+            display: block;
+            animation: loginFadeSlide 0.2s ease-out;
+        }
+
+        @keyframes loginFadeSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #loginOverlay .login-pass-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            background: #ffffff;
+            color: #0f172a;
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        #loginOverlay .login-pass-input:focus {
+            border-color: #48bb62;
+            box-shadow: 0 0 0 3px rgba(72, 187, 98, 0.16);
+        }
+
+        #loginOverlay #loginUserList {
+            max-height: 260px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 12px;
+        }
     </style>
 </head>
 <body>
@@ -1646,58 +1806,54 @@
 </div>
 
 <!-- LOGIN OVERLAY -->
-<div id="loginOverlay" class="overlay" style="display: flex; background: rgba(15, 23, 42, 0.55); backdrop-filter: blur(8px);">
-    <div class="dialog-card" style="max-width: 380px; border-radius: 16px; padding: 18px;">
+<div id="loginOverlay" class="overlay" style="display: flex;">
+    <div class="dialog-card login-card">
         
-        <div style="text-align: center; margin-bottom: 14px;">
-            <div style="font-size: 2rem; margin-bottom: 4px;">📦</div>
-            <h2 style="font-size: 1.1rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;">Gear Control Portal</h2>
-            <p style="color: var(--text-muted); font-size: 0.75rem; margin-top: 2px;">Choose your profile to sign in</p>
+        <div style="text-align: center; margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid #e2e8f0;">
+            <div style="font-size: 1.25rem; font-weight: 800; color: #0f172a; letter-spacing: -0.02em;">📦 Gear Control <span style="font-size: 0.72rem; font-weight: 700; color: #8b5cf6; background: #ede9fe; padding: 2px 8px; border-radius: 20px; vertical-align: middle;">v3.3</span></div>
+            <div style="font-size: 0.78rem; color: #64748b; margin-top: 4px; font-weight: 500;">Universal Equipment &amp; Memory Cards Dashboard</div>
         </div>
 
-        <div class="role-option" onclick="showAdminPasswordInput()" style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); border-left: 4px solid #8b5cf6; padding: 10px 12px; border-radius: 10px; cursor: pointer;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="font-size: 0.95rem;">👑</span>
-                <div>
-                    <strong style="display: block; font-size: 0.8rem; color: #0f172a;">Administrator Profile</strong>
-                    <span style="font-size: 0.6rem; color: var(--text-muted);">Full system & security controls</span>
+        <div class="login-heading">Select a profile to continue signing in</div>
+
+        <div id="adminRoleOption" class="login-role-card" onclick="showAdminPasswordInput()">
+            <div style="display: flex; align-items: center; gap: 16px; min-width: 0;">
+                <div class="login-role-icon">A</div>
+                <div style="min-width: 0;">
+                    <span class="login-role-title">Administrator</span>
+                    <span class="login-host-badge">Admin</span>
                 </div>
             </div>
-            <span class="role-pill role-admin" style="font-size: 0.55rem;">Secure</span>
+            <button type="button" class="login-green-btn" onclick="event.stopPropagation(); showAdminPasswordInput();">Login</button>
         </div>
 
-        <div id="adminPassBox" style="display: none; margin-top: 10px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; text-align: left; box-shadow: var(--neu-inset);">
-            <label style="font-size: 0.65rem; font-weight: 700; color: var(--text-dark); text-transform: uppercase; display: block; margin-bottom: 3px;">Admin Passcode</label>
-            <input type="password" id="adminPasswordInput" autocomplete="off" placeholder="Enter admin password..." style="width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.8rem; background: var(--bg); color: var(--text-dark); box-shadow: var(--neu-inset);" onkeypress="handleAdminLoginKey(event)">
+        <div id="adminPassBox" class="login-pass-panel">
+            <label style="font-size: 0.7rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 6px;">Admin Passcode</label>
+            <input type="password" id="adminPasswordInput" class="login-pass-input" autocomplete="off" placeholder="Enter admin password..." onkeypress="handleAdminLoginKey(event)">
             
-            <div style="display: flex; gap: 6px; margin-top: 6px;">
-                <button class="btn btn-sm btn-primary" style="flex: 2;" onclick="validateAdminPassword()">Sign In</button>
-                <button class="btn btn-sm btn-secondary" style="flex: 1;" onclick="cancelAdminPasswordPrompt()">Cancel</button>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button class="btn btn-sm" style="flex: 2; min-height: 38px; border-radius: 8px; font-size: 0.85rem; background: #48bb62; color: #ffffff; box-shadow: none;" onclick="validateAdminPassword()">Sign In</button>
+                <button class="btn btn-sm btn-secondary" style="flex: 1; min-height: 38px; border-radius: 8px; font-size: 0.82rem;" onclick="cancelAdminPasswordPrompt()">Cancel</button>
             </div>
 
-            <div style="text-align: right; margin-top: 4px;">
-                <a href="#" onclick="openForgotPasswordModal(); return false;" style="font-size: 0.65rem; color: var(--primary); text-decoration: underline; font-weight: 600;">Forgot Password?</a>
+            <div style="text-align: right; margin-top: 8px;">
+                <a href="#" onclick="openForgotPasswordModal(); return false;" style="font-size: 0.72rem; color: #3b66f5; text-decoration: underline; font-weight: 600;">Forgot Password?</a>
             </div>
-            <div id="loginError" style="color: var(--danger); font-size: 0.65rem; margin-top: 3px; font-weight: bold;"></div>
+            <div id="loginError" style="color: var(--danger); font-size: 0.72rem; margin-top: 6px; font-weight: 700;"></div>
         </div>
 
-        <div id="staffPassBox" style="display: none; margin-top: 10px; padding: 10px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; text-align: left; box-shadow: var(--neu-inset);">
-            <label style="font-size: 0.65rem; font-weight: 700; color: var(--primary); text-transform: uppercase; display: block; margin-bottom: 3px;" id="staffPromptLabel">Staff Password</label>
-            <input type="password" id="staffPasswordInput" autocomplete="off" placeholder="Enter your staff password..." style="width: 100%; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 0.8rem; background: var(--bg); color: var(--text-dark); box-shadow: var(--neu-inset);" onkeypress="handleStaffLoginKey(event)">
+        <div id="staffPassBox" class="login-pass-panel">
+            <label style="font-size: 0.7rem; font-weight: 700; color: #475569; text-transform: uppercase; letter-spacing: 0.04em; display: block; margin-bottom: 6px;" id="staffPromptLabel">Staff Password</label>
+            <input type="password" id="staffPasswordInput" class="login-pass-input" autocomplete="off" placeholder="Enter your staff password..." onkeypress="handleStaffLoginKey(event)">
             
-            <div style="display: flex; gap: 6px; margin-top: 6px;">
-                <button class="btn btn-sm btn-primary" style="flex: 2;" onclick="validateStaffPassword()">Verify & Login</button>
-                <button class="btn btn-sm btn-secondary" style="flex: 1;" onclick="cancelStaffPasswordPrompt()">Cancel</button>
+            <div style="display: flex; gap: 8px; margin-top: 10px;">
+                <button class="btn btn-sm" style="flex: 2; min-height: 38px; border-radius: 8px; font-size: 0.85rem; background: #48bb62; color: #ffffff; box-shadow: none;" onclick="validateStaffPassword()">Verify &amp; Login</button>
+                <button class="btn btn-sm btn-secondary" style="flex: 1; min-height: 38px; border-radius: 8px; font-size: 0.82rem;" onclick="cancelStaffPasswordPrompt()">Cancel</button>
             </div>
-            <div id="staffLoginError" style="color: var(--danger); font-size: 0.65rem; margin-top: 3px; font-weight: bold;"></div>
+            <div id="staffLoginError" style="color: var(--danger); font-size: 0.72rem; margin-top: 6px; font-weight: 700;"></div>
         </div>
 
-        <div style="margin: 12px 0 6px 0; font-size: 0.65rem; color: var(--text-dark); font-weight: 800; text-align: left; text-transform: uppercase; letter-spacing: 0.05em; display: flex; align-items: center; gap: 6px;">
-            <span>Staff Operators</span>
-            <div style="flex: 1; height: 1px; background: var(--border);"></div>
-        </div>
-
-        <div id="loginUserList" style="max-height: 160px; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 6px;"></div>
+        <div id="loginUserList"></div>
     </div>
 </div>
 
@@ -3012,35 +3168,94 @@
     function renderLoginUserList() {
         const container = document.getElementById('loginUserList');
         if (!container) return;
+
+        // Keep #staffPassBox safe before re-rendering the list
+        const staffBox = document.getElementById('staffPassBox');
+        const loginCard = container.closest('.login-card');
+        if (staffBox && staffBox.parentNode === container && loginCard) {
+            loginCard.appendChild(staffBox);
+        }
         
-        container.innerHTML = userProfiles.map(u => `
-            <div class="role-option" onclick="promptStaffPassword('${u.name}', '${u.mobile || ''}')" style="display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border); padding: 10px 14px; border-radius: 10px; margin-bottom: 6px; cursor: pointer; box-shadow: var(--neu-shadow-sm);">
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <span style="font-size: 1rem;">👤</span>
-                    <div>
-                        <strong style="display: block; font-size: 0.8rem; color: #0f172a;">${u.name}</strong>
-                        <span style="font-size: 0.65rem; color: var(--text-muted);">ID: ${u.id}</span>
+        container.innerHTML = userProfiles.map(u => {
+            const firstLetter = ((u.name || 'S').trim()[0] || 'S').toUpperCase();
+            const safeNameAttr = String(u.name || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const safeMobileAttr = String(u.mobile || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+            const isSelected = pendingStaffLoginProfile && pendingStaffLoginProfile.name === u.name;
+
+            return `
+            <div class="login-role-card ${isSelected ? 'active-selection' : ''}" data-staff-name="${u.name}" onclick="promptStaffPassword('${safeNameAttr}', '${safeMobileAttr}', this)">
+                <div style="display: flex; align-items: center; gap: 16px; min-width: 0;">
+                    <div class="login-role-icon">${firstLetter}</div>
+                    <div style="min-width: 0;">
+                        <span class="login-role-title">${u.name}</span>
                     </div>
                 </div>
-                <span class="role-pill role-user" style="font-size: 0.6rem;">Staff</span>
+                <button type="button" class="login-green-btn" onclick="event.stopPropagation(); promptStaffPassword('${safeNameAttr}', '${safeMobileAttr}', this.closest('.login-role-card'));">Login</button>
             </div>
-        `).join('');
+        `;
+        }).join('');
+
+        // Re-attach #staffPassBox right below the selected card if one is active
+        if (staffBox && pendingStaffLoginProfile) {
+            const activeCard = Array.from(container.querySelectorAll('.login-role-card'))
+                .find(el => el.getAttribute('data-staff-name') === pendingStaffLoginProfile.name);
+            if (activeCard) {
+                activeCard.insertAdjacentElement('afterend', staffBox);
+            }
+        }
     }
 
-    function promptStaffPassword(name, mobile) {
+    function promptStaffPassword(name, mobile, cardEl) {
         pendingStaffLoginProfile = { name, mobile };
-        document.getElementById('adminPassBox').style.display = 'none';
-        document.getElementById('staffPromptLabel').innerText = `PASSWORD FOR ${name.toUpperCase()}`;
-        document.getElementById('staffPasswordInput').value = '';
-        document.getElementById('staffLoginError').innerText = '';
-        document.getElementById('staffPassBox').style.display = 'block';
-        document.getElementById('staffPasswordInput').focus();
+
+        const adminCard = document.getElementById('adminRoleOption');
+        if (adminCard) adminCard.classList.remove('active-selection');
+        document.querySelectorAll('#loginUserList .login-role-card').forEach(el => el.classList.remove('active-selection'));
+        if (cardEl) cardEl.classList.add('active-selection');
+
+        const adminBox = document.getElementById('adminPassBox');
+        if (adminBox) {
+            adminBox.style.display = 'none';
+            adminBox.classList.remove('active-panel');
+        }
+
+        const staffBox = document.getElementById('staffPassBox');
+        const staffLabel = document.getElementById('staffPromptLabel');
+        const staffInput = document.getElementById('staffPasswordInput');
+        const staffError = document.getElementById('staffLoginError');
+
+        if (staffLabel) staffLabel.innerText = `PASSWORD FOR ${String(name || 'STAFF').toUpperCase()}`;
+        if (staffInput) staffInput.value = '';
+        if (staffError) staffError.innerText = '';
+
+        if (staffBox) {
+            // Move the password panel directly underneath the selected profile card
+            if (cardEl && cardEl.parentNode) {
+                cardEl.insertAdjacentElement('afterend', staffBox);
+            }
+            staffBox.style.marginTop = '0';
+            staffBox.style.display = 'block';
+            staffBox.classList.add('active-panel');
+            staffBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        setTimeout(() => {
+            if (staffInput) staffInput.focus();
+        }, 60);
     }
 
     function cancelStaffPasswordPrompt() {
         pendingStaffLoginProfile = null;
-        document.getElementById('staffPassBox').style.display = 'none';
-        document.getElementById('staffPasswordInput').value = '';
+        document.querySelectorAll('#loginUserList .login-role-card').forEach(el => el.classList.remove('active-selection'));
+        const staffBox = document.getElementById('staffPassBox');
+        if (staffBox) {
+            staffBox.style.display = 'none';
+            staffBox.classList.remove('active-panel');
+        }
+        const staffInput = document.getElementById('staffPasswordInput');
+        if (staffInput) staffInput.value = '';
+        const staffError = document.getElementById('staffLoginError');
+        if (staffError) staffError.innerText = '';
     }
 
     function validateStaffPassword() {
@@ -3053,7 +3268,11 @@
         if (enteredPass === requiredPass) {
             document.getElementById('staffLoginError').innerText = '';
             document.getElementById('staffPasswordInput').value = '';
-            document.getElementById('staffPassBox').style.display = 'none';
+            const staffBox = document.getElementById('staffPassBox');
+            if (staffBox) {
+                staffBox.style.display = 'none';
+                staffBox.classList.remove('active-panel');
+            }
             const tempProfile = pendingStaffLoginProfile;
             pendingStaffLoginProfile = null;
             selectProfile('user', tempProfile.name, tempProfile.mobile);
@@ -3070,7 +3289,13 @@
     }
 
     function cancelAdminPasswordPrompt() {
-        document.getElementById('adminPassBox').style.display = 'none';
+        const adminCard = document.getElementById('adminRoleOption');
+        if (adminCard) adminCard.classList.remove('active-selection');
+        const adminBox = document.getElementById('adminPassBox');
+        if (adminBox) {
+            adminBox.style.display = 'none';
+            adminBox.classList.remove('active-panel');
+        }
         document.getElementById('adminPasswordInput').value = '';
         document.getElementById('loginError').innerText = '';
     }
@@ -3617,10 +3842,10 @@
         document.getElementById('manualReturnHeaderAction').style.display = isAdmin ? '' : 'none';
         
         const forceReturnContainer = document.getElementById('forceReturnBarContainer');
-        if (isAdmin) {
-            forceReturnContainer.innerHTML = '';
-        } else {
+        if (!isAdmin) {
             forceReturnContainer.innerHTML = `<span style="font-size: 0.7rem; color: #94a3b8; text-align: center; display: block; width: 100%;">💡 Scan item barcode to check in items automatically.</span>`;
+        } else {
+            forceReturnContainer.innerHTML = '';
         }
 
         tbody.innerHTML = log.gear.map((item, idx) => {
@@ -4455,9 +4680,28 @@
     }
 
     function showAdminPasswordInput() {
-        document.getElementById('staffPassBox').style.display = 'none';
-        document.getElementById('adminPassBox').style.display = 'block';
-        document.getElementById('adminPasswordInput').focus();
+        pendingStaffLoginProfile = null;
+        document.querySelectorAll('#loginUserList .login-role-card').forEach(el => el.classList.remove('active-selection'));
+        const adminCard = document.getElementById('adminRoleOption');
+        if (adminCard) adminCard.classList.add('active-selection');
+
+        const staffBox = document.getElementById('staffPassBox');
+        if (staffBox) {
+            staffBox.style.display = 'none';
+            staffBox.classList.remove('active-panel');
+        }
+
+        const adminBox = document.getElementById('adminPassBox');
+        if (adminBox) {
+            adminBox.style.display = 'block';
+            adminBox.classList.add('active-panel');
+            adminBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        const adminInput = document.getElementById('adminPasswordInput');
+        setTimeout(() => {
+            if (adminInput) adminInput.focus();
+        }, 60);
     }
 
     function validateAdminPassword() {
